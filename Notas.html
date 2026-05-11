@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Notas</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+<body>
+
+<h1>🔮 El Oráculo de las Notas</h1>
+
+<div id="contenido">
+
+<h2>Evidencia de conocimiento</h2>
+
+<p>P1 = 40%</p>
+<p>P2 = 40%</p>
+<p>P3 = 10%</p>
+
+<h2>Evidencia de desempeño</h2>
+
+<p>P1 = 20%</p>
+<p>P2 = 20%</p>
+<p>P3 = 10%</p>
+
+<h2>Evidencia de producto</h2>
+
+<p>P1 = 30%</p>
+<p>P2 = 30%</p>
+<p>P3 = 30%</p>
+
+<h2>Proyecto integrador</h2>
+
+<p>P1 = 10%</p>
+<p>P2 = 10%</p>
+<p>P3 = 50%</p>
+
+<button onclick="mostrarPreguntas()">
+    Continuar
+</button>
+
+</div>
+
+
+<div id="preguntas" style="display:none;">
+
+<form method="POST">
+
+<p>
+¿Cuánto vale la evidencia de conocimiento P1?
+</p>
+
+<input type="text" name="r1">
+
+<p>
+¿Cuánto vale el proyecto integrador P3?
+</p>
+
+<input type="text" name="r2">
+
+<br><br>
+
+<input type="checkbox" name="check">
+<label>Acepto el compromiso</label>
+
+<br><br>
+
+<button type="submit">
+    Validar
+</button>
+
+<br>
+
+<button type="button" onclick="volverContenido()">
+    Regresar al contenido
+</button>
+
+</form>
+
+{% if mensaje %}
+    <p class="error">{{ mensaje }}</p>
+{% endif %}
+
+</div>
+
+<br>
+
+<a href="/">Volver al menú principal</a>
+
+<script>
+
+function mostrarPreguntas() {
+
+    document.getElementById("contenido").style.display = "none";
+
+    document.getElementById("preguntas").style.display = "block";
+
+}
+
+function volverContenido() {
+
+    document.getElementById("contenido").style.display = "block";
+
+    document.getElementById("preguntas").style.display = "none";
+
+}
+
+</script>
+
+{% if mensaje %}
+
+<script>
+
+    document.getElementById("contenido").style.display = "none";
+
+    document.getElementById("preguntas").style.display = "block";
+
+</script>
+
+{% endif %}
+
+</body>
+</html>

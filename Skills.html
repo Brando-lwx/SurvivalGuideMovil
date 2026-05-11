@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Skills</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+<body>
+
+<h1>🧠 Skills a desbloquear</h1>
+
+<div id="contenido">
+
+<h2>Objetivo general:</h2>
+
+<p>
+Desarrollará aplicaciones móviles mediante lenguajes de programación,
+entornos de desarrollo, diseño de interfaces de usuario,
+arquitecturas, patrones de diseño y herramientas de programación móvil.
+</p>
+
+<h2>Objetivo específico:</h2>
+
+<p>
+Diseñar y desarrollar aplicaciones móviles funcionales utilizando
+herramientas y tecnologías actuales, aplicando principios básicos
+de programación, interfaces gráficas y buenas prácticas de desarrollo.
+</p>
+
+<button onclick="mostrarPreguntas()">
+    Continuar
+</button>
+
+</div>
+
+
+<div id="preguntas" style="display:none;">
+
+<form method="POST">
+
+<p>
+¿Qué desarrollará el estudiante?
+</p>
+
+<input type="text" name="r1">
+
+<p>
+¿Qué tipo de aplicaciones aprenderá a crear?
+</p>
+
+<input type="text" name="r2">
+
+<br><br>
+
+<input type="checkbox" name="check">
+<label>Acepto el compromiso</label>
+
+<br><br>
+
+<button type="submit">
+    Validar
+</button>
+
+<br>
+
+<button type="button" onclick="volverContenido()">
+    Regresar al contenido
+</button>
+
+</form>
+
+{% if mensaje %}
+    <p class="error">{{ mensaje }}</p>
+{% endif %}
+
+</div>
+
+<br>
+
+<a href="/">Volver al menú principal</a>
+
+<script>
+
+function mostrarPreguntas() {
+
+    document.getElementById("contenido").style.display = "none";
+
+    document.getElementById("preguntas").style.display = "block";
+
+}
+
+function volverContenido() {
+
+    document.getElementById("contenido").style.display = "block";
+
+    document.getElementById("preguntas").style.display = "none";
+
+}
+
+</script>
+
+{% if mensaje %}
+
+<script>
+
+    document.getElementById("contenido").style.display = "none";
+
+    document.getElementById("preguntas").style.display = "block";
+
+</script>
+
+{% endif %}
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reglas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<h1>📜 La Cámara de las Reglas</h1>
+
+<div id="contenido">
+
+<p>- Respeto hacia los compañeros, profesor y materia</p>
+
+<p>- Faltas solo se justifican con el tutor</p>
+
+<p>- Se requiere 80% de asistencia</p>
+
+<p>- Trabajos sin entregar o incompletos = 0</p>
+
+<button onclick="mostrarPreguntas()">
+    Continuar
+</button>
+
+</div>
+
+<div id="preguntas" style="display:none;">
+
+<form method="POST">
+
+<p>¿Qué 3 cosas se deben respetar?</p>
+<input type="text" name="r1">
+
+<p>¿El profesor recibe justificantes de padres?</p>
+<input type="text" name="r2">
+
+<br><br>
+
+<input type="checkbox" name="check">
+<label>Acepto el compromiso</label>
+
+<br><br>
+
+<button type="submit">
+    Validar
+</button>
+
+<br>
+
+<button type="button" onclick="volverContenido()">
+    Regresar al contenido
+</button>
+
+</form>
+
+{% if mensaje %}
+    <p class="error">{{ mensaje }}</p>
+{% endif %}
+
+</div>
+
+<br>
+
+<a href="/">Volver al menú principal</a>
+
+<script>
+
+function mostrarPreguntas() {
+
+    document.getElementById("contenido").style.display = "none";
+
+    document.getElementById("preguntas").style.display = "block";
+
+}
+
+function volverContenido() {
+
+    document.getElementById("contenido").style.display = "block";
+
+    document.getElementById("preguntas").style.display = "none";
+
+}
+
+</script>
+
+{% if mensaje %}
+
+<script>
+
+    document.getElementById("contenido").style.display = "none";
+
+    document.getElementById("preguntas").style.display = "block";
+
+</script>
+
+{% endif %}
+
+</body>
+</html>

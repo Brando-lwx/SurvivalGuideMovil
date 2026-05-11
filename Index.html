@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Survival Guide</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<h1>⚔ Survival Guide: El Reto Móvil</h1>
+
+<p>Bienvenido estudiante...</p>
+
+<p>Tu misión es sobrevivir Programación Móvil.</p>
+
+<hr>
+
+<h2>Zonas del juego</h2>
+
+<ul>
+
+    <!-- REGLAS -->
+    <li>
+        <a href="/reglas">
+            📜 La Cámara de las Reglas
+        </a>
+    </li>
+
+    <br>
+
+    <!-- NOTAS -->
+    {% if session.get("reglas") %}
+
+        <li>
+            <a href="/notas">
+                🔮 El Oráculo de las Notas
+            </a>
+        </li>
+
+    {% else %}
+
+        <li>
+            🔒 El Oráculo de las Notas
+        </li>
+
+    {% endif %}
+
+    <br>
+
+    <!-- SKILLS -->
+    {% if session.get("notas") %}
+
+        <li>
+            <a href="/skills">
+                🧠 Skills a Desbloquear
+            </a>
+        </li>
+
+    {% else %}
+
+        <li>
+            🔒 Skills a Desbloquear
+        </li>
+
+    {% endif %}
+
+    <br>
+
+    <!-- TIMELINE -->
+    {% if session.get("skills") %}
+
+        <li>
+            <a href="/timeline">
+                📅 Línea del Tiempo
+            </a>
+        </li>
+
+    {% else %}
+
+        <li>
+            🔒 Línea del Tiempo
+        </li>
+
+    {% endif %}
+
+</ul>
+
+<hr>
+
+<p>Debes completar cada desafío para desbloquear el siguiente.</p>
+
+<br><br>
+
+<a href="/reiniciar">
+    🔄 Reiniciar aventura
+</a>
+
+</body>
+</html>

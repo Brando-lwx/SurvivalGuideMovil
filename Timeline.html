@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Timeline</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+<body>
+
+<h1>📅 Línea del Tiempo</h1>
+
+<div id="contenido">
+
+<p>Primer parcial: 01-06-2026</p>
+<p>Segundo parcial: 06-07-2026</p>
+<p>Tercer parcial: 10-08-2026</p>
+<p>Examen final: 17-08-2026</p>
+
+<button onclick="mostrarPreguntas()">
+    Continuar
+</button>
+
+</div>
+
+
+<div id="preguntas" style="display:none;">
+
+<form method="POST">
+
+<p>
+¿En qué fecha es el segundo parcial?
+</p>
+
+<input type="text" name="r1">
+
+<p>
+¿En qué fecha es el examen final?
+</p>
+
+<input type="text" name="r2">
+
+<br><br>
+
+<input type="checkbox" name="check">
+<label>Acepto terminar el semestre</label>
+
+<br><br>
+
+<button type="submit">
+    Finalizar aventura
+</button>
+
+<br>
+
+<button type="button" onclick="volverContenido()">
+    Regresar al contenido
+</button>
+
+</form>
+
+
+{% if mensaje %}
+    <p class="error">{{ mensaje }}</p>
+{% endif %}
+
+</div>
+
+<br>
+
+<a href="/">Volver al menú principal</a>
+
+<script>
+
+function mostrarPreguntas() {
+
+    document.getElementById("contenido").style.display = "none";
+
+    document.getElementById("preguntas").style.display = "block";
+
+}
+
+function volverContenido() {
+
+    document.getElementById("contenido").style.display = "block";
+
+    document.getElementById("preguntas").style.display = "none";
+
+}
+
+</script>
+
+{% if mensaje %}
+
+<script>
+
+    document.getElementById("contenido").style.display = "none";
+
+    document.getElementById("preguntas").style.display = "block";
+
+</script>
+
+{% endif %}
+
+</body>
+</html>
